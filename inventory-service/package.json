@@ -1,0 +1,10 @@
+{
+  "name": "inventory-service",
+  "version": "1.0.0",
+  "description": "Inventory worker service processing order queues",
+  "main": "worker.js",
+  "dependencies": {
+    "amqplib": "^0.10.3",
+    "redis": "^4.6.13"
+  }
+}

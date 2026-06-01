@@ -1,0 +1,10 @@
+{
+  "name": "analytics-service",
+  "version": "1.0.0",
+  "description": "Analytics worker service aggregating sales metrics in Redis",
+  "main": "worker.js",
+  "dependencies": {
+    "amqplib": "^0.10.3",
+    "redis": "^4.6.13"
+  }
+}

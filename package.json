@@ -1,0 +1,18 @@
+{
+  "name": "rabbitmq-redis-microservices-sample",
+  "version": "1.0.0",
+  "description": "Sample microservices application using RabbitMQ and Redis",
+  "scripts": {
+    "install:all": "npm install && npm install --prefix order-service && npm install --prefix inventory-service && npm install --prefix analytics-service && npm install --prefix dashboard-react",
+    "start:order": "node order-service/server.js",
+    "start:inventory": "node inventory-service/worker.js",
+    "start:analytics": "node analytics-service/worker.js",
+    "start:react": "npm run dev --prefix dashboard-react",
+    "start": "concurrently --kill-others \"npm run start:order\" \"npm run start:inventory\" \"npm run start:analytics\" \"npm run start:react\"",
+    "seed": "node order-service/seed.js",
+    "simulate": "node test-simulation.js"
+  },
+  "dependencies": {
+    "concurrently": "^8.2.2"
+  }
+}

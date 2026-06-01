@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Microservices Dashboard - RabbitMQ & Redis</title>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <!-- CSS Stylesheet -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="glass-bg"></div>
+  <div class="glow-orb orb-1"></div>
+  <div class="glow-orb orb-2"></div>
+
+  <div class="container">
+    <!-- Header -->
+    <header class="header">
+      <div class="logo-area">
+        <span class="logo-icon">⚡</span>
+        <div>
+          <h1>SyncPulse</h1>
+          <p class="subtitle">Microservices Architecture Demo (RabbitMQ + Redis)</p>
+        </div>
+      </div>
+      <div class="status-panel">
+        <div class="status-indicator connected" id="sse-status">
+          <span class="pulse-dot"></span>
+          <span>SSE Gateway Live</span>
+        </div>
+        <button id="btn-reset" class="btn btn-secondary btn-small" title="Reset all inventory and metrics">
+          Reset System
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Grid -->
+    <div class="dashboard-grid">
+      
+      <!-- Column 1: Order Simulator & Stock -->
+      <section class="grid-card order-simulator">
+        <div class="card-header">
+          <h2>Order Simulator</h2>
+          <span class="badge badge-accent">HTTP POST</span>
+        </div>
+        <p class="card-desc">Click a product to instantly issue an order. The API caches the order in Redis and broadcasts a message to RabbitMQ.</p>
+        
+        <div class="products-list" id="products-container">
+          <!-- Dynamically populated -->
+          <div class="loading-spinner">Loading inventory...</div>
+        </div>
+      </section>
+
+      <!-- Column 2: Live Analytics & Leaderboard -->
+      <div class="analytics-column">
+        <!-- Stats Cards Grid -->
+        <div class="stats-grid">
+          <div class="stat-card" id="stat-total">
+            <span class="stat-icon">📦</span>
+            <div class="stat-val">0</div>
+            <div class="stat-label">Total Orders</div>
+          </div>
+          <div class="stat-card" id="stat-revenue">
+            <span class="stat-icon">💰</span>
+            <div class="stat-val">$0.00</div>
+            <div class="stat-label">Total Revenue</div>
+          </div>
+          <div class="stat-card" id="stat-success">
+            <span class="stat-icon">✅</span>
+            <div class="stat-val">0</div>
+            <div class="stat-label">Processed (Success)</div>
+          </div>
+          <div class="stat-card" id="stat-failed">
+            <span class="stat-icon">❌</span>
+            <div class="stat-val">0</div>
+            <div class="stat-label">Stock Failures</div>
+          </div>
+        </div>
+
+        <!-- Leaderboard -->
+        <section class="grid-card leaderboard-card">
+          <div class="card-header">
+            <h2>Best Sellers</h2>
+            <span class="badge badge-success">Redis ZSET</span>
+          </div>
+          <div class="leaderboard-list" id="leaderboard-container">
+            <!-- Dynamically populated -->
+            <div class="loading-spinner">Loading leaderboard...</div>
+          </div>
+        </section>
+      </div>
+
+      <!-- Column 3: Event Stream Queue Activity -->
+      <section class="grid-card event-stream">
+        <div class="card-header">
+          <h2>RabbitMQ Event Stream</h2>
+          <span class="badge badge-purple">AMQP Consumer</span>
+        </div>
+        <p class="card-desc">Watch event propagation in real-time. Live SSE stream captures worker statuses directly from queues.</p>
+        
+        <div class="event-log" id="event-log-container">
+          <div class="log-placeholder">
+            <div class="pulse-ring"></div>
+            <p>Waiting for events... Trigger an order to see the flow.</p>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </div>
+
+  <!-- Notification Toast -->
+  <div id="toast" class="toast hidden"></div>
+
+  <!-- JavaScript App -->
+  <script src="app.js"></script>
+</body>
+</html>
